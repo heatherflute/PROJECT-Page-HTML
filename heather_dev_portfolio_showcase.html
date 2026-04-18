@@ -1,0 +1,396 @@
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+<style>
+h2.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c-bg:#f5f1eb;--c-surface:#fff;--c-surface-alt:#f0e4d8;
+  --c-border:rgba(120,85,60,0.35);--c-text:#1f2933;--c-muted:#6b7280;
+  --c-accent:#ea580c;--c-accent-soft:rgba(234,88,12,0.12);--c-accent-strong:#c2410c;
+  --r-sm:8px;--r-md:14px;--r-lg:22px;
+  --tr-fast:150ms ease-out;--tr-med:220ms ease-out;
+  --font:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.page{background:var(--c-bg);font-family:var(--font);color:var(--c-text);font-size:14px;-webkit-font-smoothing:antialiased}
+.container{width:100%;max-width:920px;margin:0 auto;padding:20px 18px}
+
+/* page tabs */
+.page-tabs{display:flex;gap:0;border-bottom:1px solid var(--c-border);background:var(--c-surface);position:sticky;top:0;z-index:30}
+.page-tab{flex:1;padding:10px 0;border:none;background:none;cursor:pointer;font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--c-muted);border-bottom:2px solid transparent;transition:color var(--tr-med),border-color var(--tr-med)}
+.page-tab.active{color:var(--c-accent);border-bottom-color:var(--c-accent)}
+.page-content{display:none}.page-content.active{display:block}
+
+/* header */
+.site-header{background:rgba(255,255,255,0.96);border-bottom:1px solid var(--c-border);padding:0}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand__mark{font-size:1rem;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c-accent-strong);border:1px solid var(--c-border);display:inline-flex;align-items:center;justify-content:center}
+.brand__text{font-weight:300;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem;color:var(--c-text)}
+.nav__list{list-style:none;display:flex;gap:4px;flex-wrap:wrap}
+.nav__link{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:.72rem;text-decoration:none;color:var(--c-muted);border:1px solid transparent;transition:background var(--tr-med),border-color var(--tr-med),color var(--tr-med)}
+.nav__link:hover,.nav__link--active{color:var(--c-text);background:#fff;border-color:var(--c-border)}
+.nav__link--primary{background:linear-gradient(135deg,var(--c-accent-strong),#f97316);color:#fefce8;font-weight:600}
+.nav__link--primary:hover{color:#111827}
+.nav__icon{font-size:.72rem}
+.nav__toggle{display:none}
+
+/* hero */
+.hero{padding:20px 0 28px}
+.hero__grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2.2fr);gap:28px;align-items:center}
+.hero__eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c-accent);margin:0 0 8px;display:inline-flex;align-items:center;gap:6px}
+.hero__title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin:0 0 10px}
+.hero__highlight{background:linear-gradient(135deg,#f97316,var(--c-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero__subtitle{margin:0 0 16px;color:var(--c-muted);font-size:.84rem;line-height:1.6}
+.hero__actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-size:.8rem;font-weight:300;text-decoration:none;transition:transform 120ms ease-out,background var(--tr-med)}
+.btn__icon{margin-right:5px}
+.btn--primary{background:linear-gradient(135deg,var(--c-accent-strong),#f97316);color:#fefce8}
+.btn--primary:hover{transform:translateY(-1px)}
+.btn--ghost{background:rgba(255,255,255,.9);color:var(--c-text);border-color:var(--c-border)}
+.btn--full{width:100%}
+.link-inline{font-size:.8rem;color:var(--c-accent);text-decoration:none}
+.link-inline:hover{text-decoration:underline}
+
+/* profile card */
+.profile-card{background:#fff;border-radius:var(--r-lg);padding:18px;border:1px solid var(--c-border);max-width:300px}
+.profile-card__avatar{width:50px;height:50px;border-radius:999px;overflow:hidden;border:1px solid var(--c-border);margin-bottom:8px}
+.profile-card__avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-card__name{margin:0 0 3px;font-size:1rem;font-weight:400}
+.profile-card__role{margin:0 0 10px;font-size:.78rem;color:var(--c-muted)}
+.profile-card__stats{list-style:none;border-top:1px solid var(--c-border);margin:0 0 10px}
+.profile-card__stats li{display:flex;justify-content:space-between;font-size:.74rem;padding:6px 0;color:var(--c-muted)}
+.profile-card__cta{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--c-accent);text-decoration:none}
+
+/* sections */
+.section{padding:20px 0 36px}
+.section--alt{background:rgba(240,228,216,.4)}
+.section__header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.section__eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c-accent);margin:0 0 5px}
+.section__title{font-weight:300;font-size:1.6rem;letter-spacing:-.01em;margin:0}
+.section__intro{color:var(--c-muted);margin-top:10px;max-width:38rem;font-size:.84rem;line-height:1.6}
+
+/* projects grid */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.project-card{padding:14px;border-radius:var(--r-md);background:#fff;border:1px solid var(--c-border);position:relative;overflow:hidden}
+.project-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(249,115,22,.3),transparent 55%);opacity:0;transition:opacity var(--tr-med)}
+.project-card:hover::before{opacity:1}
+.project-card__title{position:relative;margin:8px 0 5px;font-size:.9rem;font-weight:500}
+.project-card__text{position:relative;margin:0 0 8px;font-size:.78rem;color:var(--c-muted);line-height:1.5}
+.project-card__tags{position:relative;margin:0;font-size:.72rem;color:var(--c-accent-strong)}
+.responsive-img{max-width:100%;height:auto;display:block;border-radius:var(--r-md)}
+.responsive-img--shadow{box-shadow:0 6px 20px rgba(15,23,42,.14)}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skill-group{padding:14px;border-radius:var(--r-md);border:1px solid var(--c-border);background:#fff}
+.skill-group__title{margin:0 0 10px;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;font-weight:300}
+.skill-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.skill-list__item{display:flex;flex-direction:column;gap:5px}
+.skill-list__label{font-size:.78rem;font-weight:300}
+.skill-meter{display:block;width:100%;height:6px;border-radius:999px;background:rgba(243,244,246,1);border:1px solid rgba(209,213,219,1);overflow:hidden}
+.skill-meter__bar{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--c-accent-strong),#facc15);transition:width .9s ease-out}
+
+/* about / timeline */
+.about-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:flex-start}
+.timeline{border-left:1px solid var(--c-border);padding-left:14px;display:flex;flex-direction:column;gap:12px}
+.timeline__item{position:relative;padding-left:6px}
+.timeline__item::before{content:"";position:absolute;left:-22px;top:3px;width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--c-accent-strong),#facc15);box-shadow:0 0 0 3px rgba(249,115,22,.35)}
+.timeline__title{margin:0 0 3px;font-size:.88rem;font-weight:500}
+.timeline__meta{margin:0 0 5px;font-size:.72rem;color:var(--c-muted)}
+.timeline__body{margin:0;font-size:.78rem;color:var(--c-muted);line-height:1.5}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr);gap:20px}
+.contact-list{list-style:none;margin:12px 0 0;display:flex;flex-direction:column;gap:9px}
+.contact-label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--c-muted)}
+.contact-form{padding:14px;border-radius:var(--r-md);border:1px solid var(--c-border);background:#fff}
+.contact-form__field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.contact-form label{font-size:.76rem}
+.contact-form input,.contact-form textarea{border-radius:10px;border:1px solid rgba(209,213,219,1);background:#fff;color:var(--c-text);padding:7px 9px;font-size:.78rem;font-family:var(--font);transition:border-color var(--tr-fast)}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--c-accent-strong)}
+.contact-form__note{margin-top:6px;font-size:.72rem;color:var(--c-muted)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--c-border);background:rgba(255,255,255,.96)}
+.site-footer .container{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.site-footer__text{margin:0;font-size:.72rem;color:var(--c-muted)}
+
+/* responsive */
+@media(max-width:600px){
+  .hero__grid,.about-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero__aside{order:-1}
+  .projects-grid{grid-template-columns:minmax(0,1fr)}
+  .nav__list{flex-direction:column;gap:2px}
+}
+</style>
+
+<h2 class="sr-only">Heather.dev portfolio showcase — interactive preview of Home and Projects pages</h2>
+
+<div class="page">
+  <div class="page-tabs">
+    <button class="page-tab active" onclick="switchPage('home',this)"><i class="fa-solid fa-house" style="font-size:11px;margin-right:5px"></i>Home</button>
+    <button class="page-tab" onclick="switchPage('projects',this)"><i class="fa-solid fa-diagram-project" style="font-size:11px;margin-right:5px"></i>Projects</button>
+  </div>
+
+  <!-- ══ HOME PAGE ══ -->
+  <div id="page-home" class="page-content active">
+    <header class="site-header">
+      <div class="container">
+        <a href="#" class="brand" aria-label="Home">
+          <span class="brand__mark"><i class="fa-solid fa-code"></i></span>
+          <span class="brand__text">heather.dev</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="nav__link nav__link--active" href="#"><i class="fa-solid fa-house nav__icon"></i><span>Home</span></a></li>
+            <li><a class="nav__link" href="#" onclick="switchPage('projects',document.querySelectorAll('.page-tab')[1]);return false"><i class="fa-solid fa-diagram-project nav__icon"></i><span>Projects</span></a></li>
+            <li><a class="nav__link" href="#skills-section"><i class="fa-solid fa-gears nav__icon"></i><span>Skills</span></a></li>
+            <li><a class="nav__link" href="#about-section"><i class="fa-solid fa-user nav__icon"></i><span>About</span></a></li>
+            <li><a class="nav__link nav__link--primary" href="#contact-section"><i class="fa-solid fa-paper-plane nav__icon"></i><span>Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <p class="hero__eyebrow"><i class="fa-solid fa-laptop-code"></i> Junior Developer</p>
+            <h1 id="hero-title" class="hero__title">Hi, I'm <span class="hero__highlight">Heather</span></h1>
+            <p class="hero__subtitle">My journey into started as a quick career change from teaching in the Montessori environment. After 8 years in the Montessori classroom, I felt like I needed a break. I want to embark on a career change. With Codecademy, this career change has become possible!</p>
+            <div class="hero__actions">
+              <a href="#" onclick="switchPage('projects',document.querySelectorAll('.page-tab')[1]);return false" class="btn btn--primary"><i class="fa-solid fa-folder-open btn__icon"></i><span>View my projects</span></a>
+              <a href="#contact-section" class="btn btn--ghost"><i class="fa-solid fa-envelope btn__icon"></i><span>Contact me</span></a>
+            </div>
+          </div>
+          <aside class="hero__aside" aria-label="Profile summary">
+            <article class="profile-card">
+              <div class="profile-card__avatar">
+                <img src="https://images.unsplash.com/photo-1571352225753-8be72ff21f7c?q=80&w=627&auto=format&fit=crop" alt="Heather smiling at a laptop while working on code" />
+              </div>
+              <h2 class="profile-card__name">Heather</h2>
+              <p class="profile-card__role">Frontend / JavaScript Developer</p>
+              <ul class="profile-card__stats" aria-label="Key technologies">
+                <li><span><i class="fa-brands fa-js"></i> JavaScript</span><span>3+ yrs</span></li>
+                <li><span><i class="fa-brands fa-react"></i> React</span><span>2+ yrs</span></li>
+                <li><span><i class="fa-brands fa-css3-alt"></i> CSS</span><span>3+ yrs</span></li>
+              </ul>
+              <a href="#contact-section" class="profile-card__cta"><i class="fa-solid fa-handshake-angle"></i><span>Let's work together</span></a>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Projects preview -->
+      <section class="section" aria-labelledby="proj-preview-title">
+        <div class="container">
+          <header class="section__header">
+            <div>
+              <p class="section__eyebrow"><i class="fa-solid fa-star"></i> Selected work</p>
+              <h2 id="proj-preview-title" class="section__title">Recent coding projects</h2>
+            </div>
+            <a href="#" class="link-inline" onclick="switchPage('projects',document.querySelectorAll('.page-tab')[1]);return false"><i class="fa-solid fa-arrow-right"></i> View all</a>
+          </header>
+          <div class="projects-grid">
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Clean responsive portfolio website on a laptop screen"/>
+              <h3 class="project-card__title">Responsive Portfolio Site</h3>
+              <p class="project-card__text">A personal portfolio showcasing projects, skills, and contact information.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-code"></i> HTML · CSS · JavaScript</p>
+            </article>
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Task list and calendar on a laptop"/>
+              <h3 class="project-card__title">Task Tracker App</h3>
+              <p class="project-card__text">A simple productivity app with filtering, status badges, and localStorage persistence.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-list-check"></i> JavaScript · LocalStorage</p>
+            </article>
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181460/pexels-photo-1181460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Laptop displaying weather charts"/>
+              <h3 class="project-card__title">API Weather Dashboard</h3>
+              <p class="project-card__text">A dashboard that fetches real-time weather data and visualizes it with clean UI components.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-cloud-sun"></i> Fetch API · Async JS</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills-section" class="section section--alt" aria-labelledby="skills-title">
+        <div class="container">
+          <header class="section__header">
+            <div>
+              <p class="section__eyebrow"><i class="fa-solid fa-toolbox"></i> Toolbox</p>
+              <h2 id="skills-title" class="section__title">Skills &amp; technologies</h2>
+            </div>
+          </header>
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3 class="skill-group__title"><i class="fa-solid fa-layer-group"></i> Core Web Skills</h3>
+              <ul class="skill-list">
+                <li class="skill-list__item"><span class="skill-list__label">Basic HTML structure</span><span class="skill-meter" data-skill-level="65"><span class="skill-meter__bar"></span></span></li>
+                <li class="skill-list__item"><span class="skill-list__label">Beginner CSS &amp; layouts</span><span class="skill-meter" data-skill-level="55"><span class="skill-meter__bar"></span></span></li>
+                <li class="skill-list__item"><span class="skill-list__label">Introductory JavaScript</span><span class="skill-meter" data-skill-level="45"><span class="skill-meter__bar"></span></span></li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3 class="skill-group__title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Technologies</h3>
+              <ul class="skill-list">
+                <li class="skill-list__item"><span class="skill-list__label">VS Code &amp; basic Git</span><span class="skill-meter" data-skill-level="50"><span class="skill-meter__bar"></span></span></li>
+                <li class="skill-list__item"><span class="skill-list__label">Chrome DevTools</span><span class="skill-meter" data-skill-level="40"><span class="skill-meter__bar"></span></span></li>
+                <li class="skill-list__item"><span class="skill-list__label">Learning React fundamentals</span><span class="skill-meter" data-skill-level="30"><span class="skill-meter__bar"></span></span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about-section" class="section" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <p class="section__eyebrow"><i class="fa-solid fa-id-card"></i> About</p>
+            <h2 id="about-title" class="section__title">Developer background</h2>
+            <p class="section__intro">I'm a self-taught developer with a passion for building things that live on the web. I enjoy turning complex problems into intuitive, accessible interfaces.</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline__item">
+              <h3 class="timeline__title">Learning the fundamentals</h3>
+              <p class="timeline__meta"><i class="fa-solid fa-calendar-days"></i> 2022 – Present · Online Courses &amp; Projects</p>
+              <p class="timeline__body">Practicing HTML, CSS, and JavaScript by building small, focused projects like landing pages, widgets, and utilities.</p>
+            </article>
+            <article class="timeline__item">
+              <h3 class="timeline__title">First freelance work</h3>
+              <p class="timeline__meta"><i class="fa-solid fa-briefcase"></i> 2023 – Present · Freelance</p>
+              <p class="timeline__body">Helping small businesses create simple, responsive websites and improving their existing pages for performance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact-section" class="section section--alt" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div>
+            <p class="section__eyebrow"><i class="fa-solid fa-paper-plane"></i> Contact</p>
+            <h2 id="contact-title" class="section__title">Let's connect</h2>
+            <p class="section__intro">Connect with me on your favorite platform.</p>
+            <ul class="contact-list">
+              <li><span class="contact-label">GitHub</span><a href="https://github.com/heatherflute" class="link-inline" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> github.com/heatherflute</a></li>
+              <li><span class="contact-label">LinkedIn</span><a href="https://www.linkedin.com/in/theheathervisser/" class="link-inline" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/theheathervisser</a></li>
+            </ul>
+          </div>
+          <form class="contact-form" aria-label="Contact form" onsubmit="handleSubmit(event,this)">
+            <div class="contact-form__field"><label for="h-name">Name</label><input id="h-name" type="text" name="name" placeholder="Your name" required/></div>
+            <div class="contact-form__field"><label for="h-email">Email</label><input id="h-email" type="email" name="email" placeholder="you@example.com" required/></div>
+            <div class="contact-form__field"><label for="h-msg">Message</label><textarea id="h-msg" name="message" rows="4" placeholder="Tell me about your project or question" required></textarea></div>
+            <button type="submit" class="btn btn--primary btn--full"><i class="fa-solid fa-paper-plane btn__icon"></i><span>Send message</span></button>
+            <p class="contact-form__note" id="form-note" style="display:none;color:var(--c-accent)"><i class="fa-solid fa-check"></i> Message sent — thanks!</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__text">© <span class="year-span"></span> Heather. Built with semantic HTML5, CSS, and JavaScript.</p>
+        <a href="#" class="link-inline"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══ PROJECTS PAGE ══ -->
+  <div id="page-projects" class="page-content">
+    <header class="site-header">
+      <div class="container">
+        <a href="#" onclick="switchPage('home',document.querySelectorAll('.page-tab')[0]);return false" class="brand" aria-label="Go to home">
+          <span class="brand__mark"><i class="fa-solid fa-code"></i></span>
+          <span class="brand__text">Heather.dev</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#" onclick="switchPage('home',document.querySelectorAll('.page-tab')[0]);return false"><i class="fa-solid fa-house nav__icon"></i><span>Home</span></a></li>
+            <li><a class="nav__link nav__link--active" href="#"><i class="fa-solid fa-diagram-project nav__icon"></i><span>Projects</span></a></li>
+            <li><a class="nav__link" href="#" onclick="switchPage('home',document.querySelectorAll('.page-tab')[0]);setTimeout(()=>document.getElementById('skills-section').scrollIntoView({behavior:'smooth'}),200);return false"><i class="fa-solid fa-gears nav__icon"></i><span>Skills</span></a></li>
+            <li><a class="nav__link nav__link--primary" href="#" onclick="switchPage('home',document.querySelectorAll('.page-tab')[0]);setTimeout(()=>document.getElementById('contact-section').scrollIntoView({behavior:'smooth'}),200);return false"><i class="fa-solid fa-paper-plane nav__icon"></i><span>Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="projects-hero-title">
+        <div class="container">
+          <p class="hero__eyebrow"><i class="fa-solid fa-diagram-project"></i> Portfolio</p>
+          <h1 id="projects-hero-title" class="hero__title">Selected development work</h1>
+          <p class="hero__subtitle">A closer look at some of the projects I've built to practice responsive layouts, modern JavaScript, and clean UI design.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Project gallery">
+        <div class="container">
+          <header class="section__header">
+            <div>
+              <p class="section__eyebrow"><i class="fa-solid fa-star"></i> Case studies</p>
+              <h2 class="section__title">Project gallery</h2>
+            </div>
+          </header>
+          <div class="projects-grid">
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mockup of a responsive developer portfolio on a laptop and phone"/>
+              <h3 class="project-card__title">Responsive Developer Portfolio</h3>
+              <p class="project-card__text">A multi-page personal site with a landing page, skills overview, about section, and contact form. Fully responsive with a custom CSS design system.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-code"></i> HTML · CSS · JavaScript</p>
+            </article>
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Organized digital to-do list and calendar on a laptop"/>
+              <h3 class="project-card__title">Task Tracker Web App</h3>
+              <p class="project-card__text">A lightweight productivity app that lets users add, filter, and complete tasks, saving state in the browser with localStorage.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-list-check"></i> JavaScript · LocalStorage · UX</p>
+            </article>
+            <article class="project-card">
+              <img class="responsive-img responsive-img--shadow" src="https://images.pexels.com/photos/1181460/pexels-photo-1181460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Weather charts and temperature data on a laptop"/>
+              <h3 class="project-card__title">Weather Dashboard</h3>
+              <p class="project-card__text">A dashboard that consumes a public weather API and presents current conditions and forecasts with clean UI cards and status badges.</p>
+              <p class="project-card__tags"><i class="fa-solid fa-cloud-sun"></i> Fetch API · Async/Await</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__text">© <span class="year-span"></span> Heather. Built with semantic HTML5, CSS, and JavaScript.</p>
+        <a href="#" class="link-inline"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+function switchPage(id, tab){
+  document.querySelectorAll('.page-content').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo?.(0,0);
+}
+function animateMeters(){
+  document.querySelectorAll('.skill-meter').forEach(m=>{
+    const bar=m.querySelector('.skill-meter__bar');
+    const lvl=m.getAttribute('data-skill-level');
+    if(bar&&lvl) setTimeout(()=>bar.style.width=lvl+'%',100);
+  });
+}
+function handleSubmit(e,form){
+  e.preventDefault();
+  const note=form.querySelector('#form-note');
+  note.style.display='block';
+  setTimeout(()=>{form.reset();note.style.display='none'},3000);
+}
+document.querySelectorAll('.year-span').forEach(s=>s.textContent=new Date().getFullYear());
+window.addEventListener('load',animateMeters);
+setTimeout(animateMeters,400);
+</script>
