@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects | Personal Developer Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="theme-light">
+    <!-- SECTION: Global Layout -->
+    <div class="page" id="top">
+      <div class="bg-orbit bg-orbit--one" aria-hidden="true"></div>
+      <div class="bg-orbit bg-orbit--two" aria-hidden="true"></div>
+
+      <!-- SECTION: Header -->
+      <header class="site-header">
+        <div class="container site-header__inner">
+          <a href="index.html" class="brand" aria-label="Go to home">
+            <span class="brand__mark"><i class="fa-solid fa-code"></i></span>
+            <span class="brand__text">Heather.dev</span>
+          </a>
+          <nav class="nav" aria-label="Primary">
+            <button
+              class="nav__toggle"
+              aria-expanded="false"
+              aria-controls="nav-menu"
+            >
+              <i class="fa-solid fa-bars"></i>
+              <span class="sr-only">Toggle navigation</span>
+            </button>
+            <ul class="nav__list" id="nav-menu">
+              <li>
+                <a class="nav__link" href="index.html"
+                  ><i class="fa-solid fa-house nav__icon"></i
+                  ><span>Home</span></a
+                >
+              </li>
+              <li>
+                <a class="nav__link nav__link--active" href="projects.html"
+                  ><i class="fa-solid fa-diagram-project nav__icon"></i
+                  ><span>Projects</span></a
+                >
+              </li>
+              <li>
+                <a class="nav__link" href="index.html#skills"
+                  ><i class="fa-solid fa-gears nav__icon"></i
+                  ><span>Skills</span></a
+                >
+              </li>
+              <li>
+                <a class="nav__link" href="index.html#about"
+                  ><i class="fa-solid fa-user nav__icon"></i
+                  ><span>About</span></a
+                >
+              </li>
+              <li>
+                <a
+                  class="nav__link nav__link--primary"
+                  href="index.html#contact"
+                  ><i class="fa-solid fa-paper-plane nav__icon"></i
+                  ><span>Contact</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <!-- SECTION: Projects Hero -->
+        <section class="hero" aria-labelledby="projects-hero-title">
+          <div class="container">
+            <p class="hero__eyebrow">
+              <i class="fa-solid fa-diagram-project"></i> Portfolio
+            </p>
+            <h1 id="projects-hero-title" class="hero__title">
+              Selected development work
+            </h1>
+            <p class="hero__subtitle">
+              A closer look at some of the projects I’ve built to practice
+              responsive layouts, modern JavaScript, and clean UI design.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION: Projects List -->
+        <section class="section" aria-label="Project gallery">
+          <div class="container">
+            <header class="section__header">
+              <div>
+                <p class="section__eyebrow">
+                  <i class="fa-solid fa-star"></i> Case studies
+                </p>
+                <h2 class="section__title">Project gallery</h2>
+              </div>
+            </header>
+
+            <div class="projects-grid">
+              <!-- Project 1 -->
+              <article class="project-card">
+                <img
+                  class="responsive-img responsive-img--shadow"
+                  src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Mockup of a responsive developer portfolio displayed on a laptop and phone"
+                />
+                <h3 class="project-card__title">
+                  Responsive Developer Portfolio
+                </h3>
+                <p class="project-card__text">
+                  A multi-page personal site with a landing page, skills
+                  overview, about section, and contact form. Fully responsive
+                  with a custom CSS design system.
+                </p>
+                <p class="project-card__tags">
+                  <i class="fa-solid fa-code"></i> HTML · CSS · JavaScript
+                </p>
+              </article>
+
+              <!-- Project 2 -->
+              <article class="project-card">
+                <img
+                  class="responsive-img responsive-img--shadow"
+                  src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Organized digital to-do list and calendar on a laptop screen"
+                />
+                <h3 class="project-card__title">Task Tracker Web App</h3>
+                <p class="project-card__text">
+                  A lightweight productivity app that lets users add, filter,
+                  and complete tasks, saving state in the browser with
+                  localStorage.
+                </p>
+                <p class="project-card__tags">
+                  <i class="fa-solid fa-list-check"></i> JavaScript ·
+                  LocalStorage · UX
+                </p>
+              </article>
+
+              <!-- Project 3 -->
+              <article class="project-card">
+                <img
+                  class="responsive-img responsive-img--shadow"
+                  src="https://images.pexels.com/photos/1181460/pexels-photo-1181460.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  alt="Weather charts and temperature data visualized on a laptop"
+                />
+                <h3 class="project-card__title">Weather Dashboard</h3>
+                <p class="project-card__text">
+                  A dashboard that consumes a public weather API and presents
+                  current conditions and forecasts with clean UI cards and
+                  status badges.
+                </p>
+                <p class="project-card__tags">
+                  <i class="fa-solid fa-cloud-sun"></i> Fetch API · Async/Await
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- SECTION: Footer -->
+      <footer class="site-footer">
+        <div class="container site-footer__inner">
+          <p class="site-footer__text">
+            © <span id="year"></span> Heather. Built with semantic HTML5, CSS,
+            and JavaScript.
+          </p>
+          <a href="#top" class="link-inline site-footer__top"
+            ><i class="fa-solid fa-arrow-up"></i> Back to top</a
+          >
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
